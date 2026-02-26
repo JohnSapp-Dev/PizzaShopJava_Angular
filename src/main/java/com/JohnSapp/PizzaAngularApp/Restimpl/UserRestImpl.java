@@ -29,4 +29,16 @@ public class UserRestImpl implements UserRest {
         }
         return PizzaShopUtils.getResponseMessage(PizzaShopConstants.SOMETHING_WENT_WRONG,HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+    public ResponseEntity<String> login(Map<String, String> requestMap){
+
+        try{
+
+            return userService.login(requestMap);
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        return PizzaShopUtils.getResponseMessage(PizzaShopConstants.SOMETHING_WENT_WRONG,HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }
